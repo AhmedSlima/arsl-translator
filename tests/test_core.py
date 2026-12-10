@@ -84,3 +84,8 @@ def test_delete_take(tmp_path):
     dataset.append_rows(make_dataset(["a"], 2, 5), data)
     _, _, t = dataset.load(data)
     assert dataset.delete_take("a", int(t[0]), data) == 5
+
+
+def test_single_hand_slot_ignores_left_right_label():
+    p = hand(3)
+    assert np.allclose(build_features([("Left", p)]), build_features([("Right", p)]))

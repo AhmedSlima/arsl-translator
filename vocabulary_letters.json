@@ -1,0 +1,202 @@
+{
+  "neutral": {
+    "id": "_none",
+    "ar": "لا إشارة",
+    "hint": "ايدك مرتاحة او مفيش ايد قدام الكاميرا"
+  },
+  "note": "32 حرف من داتا ArSL21L العامة (Arabic Sign Language letters). الخريطة للعربي اجتهاد من اسم الكلاس.",
+  "signs": [
+    {
+      "id": "ain",
+      "ar": "ع",
+      "kind": "letter",
+      "hint": "حرف من داتا ArSL21L"
+    },
+    {
+      "id": "al",
+      "ar": "ا",
+      "kind": "letter",
+      "hint": "حرف من داتا ArSL21L"
+    },
+    {
+      "id": "aleff",
+      "ar": "أ",
+      "kind": "letter",
+      "hint": "حرف من داتا ArSL21L"
+    },
+    {
+      "id": "bb",
+      "ar": "ب",
+      "kind": "letter",
+      "hint": "حرف من داتا ArSL21L"
+    },
+    {
+      "id": "dal",
+      "ar": "د",
+      "kind": "letter",
+      "hint": "حرف من داتا ArSL21L"
+    },
+    {
+      "id": "dha",
+      "ar": "ظ",
+      "kind": "letter",
+      "hint": "حرف من داتا ArSL21L"
+    },
+    {
+      "id": "dhad",
+      "ar": "ض",
+      "kind": "letter",
+      "hint": "حرف من داتا ArSL21L"
+    },
+    {
+      "id": "fa",
+      "ar": "ف",
+      "kind": "letter",
+      "hint": "حرف من داتا ArSL21L"
+    },
+    {
+      "id": "gaaf",
+      "ar": "ق",
+      "kind": "letter",
+      "hint": "حرف من داتا ArSL21L"
+    },
+    {
+      "id": "ghain",
+      "ar": "غ",
+      "kind": "letter",
+      "hint": "حرف من داتا ArSL21L"
+    },
+    {
+      "id": "ha",
+      "ar": "هـ",
+      "kind": "letter",
+      "hint": "حرف من داتا ArSL21L"
+    },
+    {
+      "id": "haa",
+      "ar": "ح",
+      "kind": "letter",
+      "hint": "حرف من داتا ArSL21L"
+    },
+    {
+      "id": "jeem",
+      "ar": "ج",
+      "kind": "letter",
+      "hint": "حرف من داتا ArSL21L"
+    },
+    {
+      "id": "kaaf",
+      "ar": "ك",
+      "kind": "letter",
+      "hint": "حرف من داتا ArSL21L"
+    },
+    {
+      "id": "khaa",
+      "ar": "خ",
+      "kind": "letter",
+      "hint": "حرف من داتا ArSL21L"
+    },
+    {
+      "id": "la",
+      "ar": "لا",
+      "kind": "letter",
+      "hint": "حرف من داتا ArSL21L"
+    },
+    {
+      "id": "laam",
+      "ar": "ل",
+      "kind": "letter",
+      "hint": "حرف من داتا ArSL21L"
+    },
+    {
+      "id": "meem",
+      "ar": "م",
+      "kind": "letter",
+      "hint": "حرف من داتا ArSL21L"
+    },
+    {
+      "id": "nun",
+      "ar": "ن",
+      "kind": "letter",
+      "hint": "حرف من داتا ArSL21L"
+    },
+    {
+      "id": "ra",
+      "ar": "ر",
+      "kind": "letter",
+      "hint": "حرف من داتا ArSL21L"
+    },
+    {
+      "id": "saad",
+      "ar": "ص",
+      "kind": "letter",
+      "hint": "حرف من داتا ArSL21L"
+    },
+    {
+      "id": "seen",
+      "ar": "س",
+      "kind": "letter",
+      "hint": "حرف من داتا ArSL21L"
+    },
+    {
+      "id": "sheen",
+      "ar": "ش",
+      "kind": "letter",
+      "hint": "حرف من داتا ArSL21L"
+    },
+    {
+      "id": "ta",
+      "ar": "ت",
+      "kind": "letter",
+      "hint": "حرف من داتا ArSL21L"
+    },
+    {
+      "id": "taa",
+      "ar": "ط",
+      "kind": "letter",
+      "hint": "حرف من داتا ArSL21L"
+    },
+    {
+      "id": "thaa",
+      "ar": "ث",
+      "kind": "letter",
+      "hint": "حرف من داتا ArSL21L"
+    },
+    {
+      "id": "thal",
+      "ar": "ذ",
+      "kind": "letter",
+      "hint": "حرف من داتا ArSL21L"
+    },
+    {
+      "id": "toot",
+      "ar": "ة",
+      "kind": "letter",
+      "hint": "حرف من داتا ArSL21L"
+    },
+    {
+      "id": "waw",
+      "ar": "و",
+      "kind": "letter",
+      "hint": "حرف من داتا ArSL21L"
+    },
+    {
+      "id": "ya",
+      "ar": "ى",
+      "kind": "letter",
+      "hint": "حرف من داتا ArSL21L"
+    },
+    {
+      "id": "yaa",
+      "ar": "ي",
+      "kind": "letter",
+      "hint": "حرف من داتا ArSL21L"
+    },
+    {
+      "id": "zay",
+      "ar": "ز",
+      "kind": "letter",
+      "hint": "حرف من داتا ArSL21L"
+    }
+  ]
+}

@@ -5,3 +5,6 @@ venv/
 cache/
 .pytest_cache/
 data/landmarks.csv.bak
+features_arsl21l.csv
+data/arsl21l/
+data/photos.csv

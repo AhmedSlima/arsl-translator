@@ -12,3 +12,4 @@ pygame>=2.5
 # optional offline fallback voice (needs an Arabic voice installed in Windows):
 # pyttsx3>=2.90
 pytest>=7.0
+pyarrow>=14          # only for tools/fetch_arsl21l.py (reading the parquet dataset)
