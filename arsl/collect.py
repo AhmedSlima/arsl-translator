@@ -50,7 +50,7 @@ def run(camera=0, data=DATA_PATH, only=None):
                     msg, recording, buf = f"saved take ({len(counts)} signs recorded)", False, []
             h, w = frame.shape[:2]
             cv2.rectangle(frame, (0, 0), (w, 110), (30, 30, 30), -1)
-            draw_text(frame, sign.ar, (20, 8), 54, (0, 255, 255))
+            draw_text(frame, sign.ar, (20, 60), 54, (0, 255, 255), anchor="ls")
             draw_text(frame, f"[{idx + 1}/{len(signs)}] {sign.id}   samples: {counts[sign.id]}", (20, 72), 24)
             draw_text(frame, sign.hint, (w - 20, 12), 24, (200, 200, 200), anchor="ra")
             state = f"REC {len(buf)}/{SAMPLES_PER_TAKE}" if recording else "SPACE=record  n/p=sign  x=undo  q=quit"

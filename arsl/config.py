@@ -7,6 +7,8 @@ CACHE_DIR = ROOT / "cache"
 VOCAB_PATH = ROOT / "vocabulary.json"
 DATA_PATH = DATA_DIR / "landmarks.csv"
 MODEL_PATH = MODELS_DIR / "sign_model.joblib"
+DATASET_MODEL_PATH = MODELS_DIR / "dataset_model.joblib"   # trained on the public ArSL21L letters
+LETTERS_VOCAB_PATH = ROOT / "vocabulary_letters.json"
 
 NUM_LANDMARKS = 21
 HAND_DIM = NUM_LANDMARKS * 3          # 63 numbers per hand

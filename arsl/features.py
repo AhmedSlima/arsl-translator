@@ -2,7 +2,7 @@
 
 Per hand: 21 points (x, y, z) -> subtract the wrist -> divide by the wrist-to-middle-knuckle
 distance. So the numbers describe the hand SHAPE, not where it is or how far from the camera.
-Two slots (left-most hand, right-most hand). When both hands are visible we also add the
+Two slots (left-most hand, right-most hand; a single hand always fills slot 0). When both hands are visible we also add the
 wrist-to-wrist offset, which separates two-hand signs.
 """
 import numpy as np
@@ -31,9 +31,10 @@ def build_features(hands):
     if not hands:
         return vec
     if len(hands) == 1:
-        label, pts = hands[0]
-        slot = 1 if label == "Right" else 0
-        vec[slot * HAND_DIM:(slot + 1) * HAND_DIM] = normalize_hand(pts)
+        # One hand always goes in slot 0, whatever MediaPipe calls it. The live app mirrors the
+        # webcam frame, which swaps the Left/Right label, while training photos are not mirrored;
+        # ignoring the label keeps the two paths identical.
+        vec[:HAND_DIM] = normalize_hand(hands[0][1])
         return vec
     # two hands: order by wrist x so the slots never depend on MediaPipe's label
     hands = sorted(hands, key=lambda h: float(np.asarray(h[1])[WRIST, 0]))

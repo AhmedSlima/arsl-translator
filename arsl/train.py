@@ -46,7 +46,7 @@ def augment(X, y, copies=2, sigma=0.02, seed=0):
     return np.vstack(Xs), np.concatenate(ys)
 
 
-def plot_confusion(cm, classes, path):
+def plot_confusion(cm, classes, path, title="Confusion matrix (held-out takes)"):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -60,7 +60,7 @@ def plot_confusion(cm, classes, path):
                 ax.text(j, i, cm[i, j], ha="center", va="center", color="white" if cm[i, j] > cm.max() / 2 else "black")
     ax.set_xlabel("predicted")
     ax.set_ylabel("true")
-    ax.set_title("Confusion matrix (held-out takes)")
+    ax.set_title(title)
     fig.tight_layout()
     fig.savefig(path, dpi=140)
     plt.close(fig)

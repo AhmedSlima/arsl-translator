@@ -8,7 +8,7 @@ import cv2
 
 from .arabic_text import draw_text
 from .collect import open_camera
-from .config import MODEL_PATH
+from .config import DATASET_MODEL_PATH, LETTERS_VOCAB_PATH, MODEL_PATH
 from .features import build_features
 from .hand_tracker import HandTracker
 from .predictor import SignPredictor
@@ -17,8 +17,15 @@ from .tts import Speaker
 from .vocab import NEUTRAL_ID, by_id, load_vocab
 
 
-def run(camera=0, model=MODEL_PATH, speak_each=True, mute=False, min_conf=None):
-    vocab = by_id(load_vocab())
+def default_model():
+    return DATASET_MODEL_PATH if DATASET_MODEL_PATH.exists() else MODEL_PATH
+
+
+def run(camera=0, model=None, vocab_path=None, speak_each=True, mute=False, min_conf=None):
+    model = model or default_model()
+    if vocab_path is None:
+        vocab_path = LETTERS_VOCAB_PATH if "dataset" in str(model) else None
+    vocab = by_id(load_vocab(vocab_path) if vocab_path else load_vocab())
     predictor = SignPredictor(model)
     smoother = SignSmoother(**({"min_conf": min_conf} if min_conf else {}))
     sentence = SentenceBuilder()
@@ -47,14 +54,18 @@ def run(camera=0, model=MODEL_PATH, speak_each=True, mute=False, min_conf=None):
                 if speak_each:
                     speaker.speak(s.ar)
             h, w = frame.shape[:2]
+            cv2.rectangle(frame, (0, 0), (w, 118), (30, 30, 30), -1)
             cv2.rectangle(frame, (0, h - 110), (w, h), (30, 30, 30), -1)
             draw_text(frame, sentence.text or "...", (w - 20, h - 100), 44, (0, 255, 255), anchor="ra")
             name = vocab[cur].ar if cur in vocab and cur != NEUTRAL_ID else ""
             if name:
-                draw_text(frame, f"{name}  {conf:.0%}", (20, 15), 40, (0, 255, 0) if conf >= smoother.min_conf else (0, 165, 255))
-            cv2.rectangle(frame, (20, 70), (20 + int(200 * smoother.progress), 84), (0, 255, 0), -1)
-            cv2.rectangle(frame, (20, 70), (220, 84), (255, 255, 255), 1)
-            draw_text(frame, "SPACE=speak  s=last word  BKSP=undo  c=clear  m=mute  q=quit", (20, h - 30), 20, (200, 200, 200))
+                col = (0, 255, 0) if conf >= smoother.min_conf else (0, 165, 255)
+                draw_text(frame, name, (20, 64), 46, col, anchor="ls")
+                draw_text(frame, f"{conf:.0%}", (108, 64), 26, col, anchor="ls")
+            cv2.rectangle(frame, (20, 88), (20 + int(200 * smoother.progress), 102), (0, 255, 0), -1)
+            cv2.rectangle(frame, (20, 88), (220, 102), (255, 255, 255), 1)
+            draw_text(frame, "SPACE=speak  s=last word  BKSP=undo  c=clear  m=mute  q=quit", (20, h - 30),
+                      max(13, int(w / 30)), (200, 200, 200))
             cv2.imshow("ArSL translator", frame)
             k = cv2.waitKey(1) & 0xFF
             if k == ord("q"):
@@ -76,12 +87,13 @@ def run(camera=0, model=MODEL_PATH, speak_each=True, mute=False, min_conf=None):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Live Arabic sign-language translator")
     ap.add_argument("--camera", default=0, help="camera index or a video file path")
-    ap.add_argument("--model", default=str(MODEL_PATH))
+    ap.add_argument("--model", default=None, help="model file (default: the dataset letter model)")
+    ap.add_argument("--vocab", default=None, help="vocabulary json (default: matches the model)")
     ap.add_argument("--no-speak-each", action="store_true", help="speak only when you press SPACE")
     ap.add_argument("--mute", action="store_true")
     ap.add_argument("--min-conf", type=float)
     a = ap.parse_args(argv)
-    run(a.camera, a.model, not a.no_speak_each, a.mute, a.min_conf)
+    run(a.camera, a.model, a.vocab, not a.no_speak_each, a.mute, a.min_conf)
 
 
 if __name__ == "__main__":
